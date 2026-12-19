@@ -1,5 +1,4 @@
 // Project: Apology Card
-// Author: saklincodes
 
 const screenConfig = {
   'screen-1': {
