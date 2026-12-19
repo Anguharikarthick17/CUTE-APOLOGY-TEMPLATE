@@ -202,7 +202,7 @@ btnConfirm.addEventListener('click', () => {
     navigateTo('screen-3');
     triggerGentleCelebration();
   } else {
-    confirmFeedback.textContent = "Paravala Akka, I'll give you more time. 🥺";
+    confirmFeedback.textContent = "Innum konjam percentage increase pannunga, Akka! 🥺😂";
     confirmFeedback.classList.remove('hidden');
   }
 });
