@@ -194,6 +194,33 @@ function updateSliderDisplay() {
 forgiveSlider.addEventListener('input', updateSliderDisplay);
 forgiveSlider.addEventListener('change', updateSliderDisplay);
 
+/**
+ * Returns a playful, emoji-free Tanglish message for any selected percentage below 100%.
+ * @param {number} value
+ * @returns {string}
+ */
+function getBelowHundredMessage(value) {
+  if (value === 99) {
+    return '99% Akka! Innum 1% mattum!';
+  }
+  if (value >= 90) {
+    return `${value}% aagiduchu Akka! Just konjam more!`;
+  }
+  if (value >= 80) {
+    return `${value}% vandhuruchu Akka! Innum konjam dhaan!`;
+  }
+  if (value >= 70) {
+    return `${value}% aagiduchu Akka! Innum konjam increase pannunga!`;
+  }
+  if (value >= 50) {
+    return `${value}% dhaan Akka? Innum konjam increase pannunga!`;
+  }
+  if (value >= 1) {
+    return `${value}% dhaan Akka! Konjam periya manasu panni increase pannunga!`;
+  }
+  return '0% ah Akka? Konjam slider-ah munnadi move pannunga!';
+}
+
 // Forgiveness Confirmation Button
 btnConfirm.addEventListener('click', () => {
   const value = Number(forgiveSlider.value);
@@ -202,7 +229,7 @@ btnConfirm.addEventListener('click', () => {
     navigateTo('screen-3');
     triggerGentleCelebration();
   } else {
-    confirmFeedback.textContent = "Innum konjam percentage increase pannunga, Akka! 🥺😂";
+    confirmFeedback.textContent = getBelowHundredMessage(value);
     confirmFeedback.classList.remove('hidden');
   }
 });
