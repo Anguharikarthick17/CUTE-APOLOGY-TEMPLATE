@@ -17,6 +17,7 @@ body {
   font-family: 'Quicksand', sans-serif;
   background: radial-gradient(circle at center, #f7f6fc 0%, #eae6f5 55%, #ded8ee 100%);
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -51,8 +52,9 @@ body.screen-super-sad-mode {
 #decor-screen-3,
 #decor-screen-sad,
 #decor-screen-super-sad {
-  position: absolute;
+  position: fixed;
   inset: 0;
+  z-index: 1;
   pointer-events: none;
   overflow: hidden;
 }
@@ -320,9 +322,10 @@ body.screen-super-sad-mode {
 /* ==================== MAIN CANVAS ==================== */
 .canvas {
   position: relative;
-  z-index: 2;
+  z-index: 10;
   width: 100%;
   max-width: 540px;
+  margin: auto 0;
   text-align: center;
 }
 
@@ -896,26 +899,46 @@ h1 {
 }
 
 @media (max-width: 540px) {
-  .foliage-cluster { opacity: 0.5; }
-  .cluster-left { left: -20px; }
-  .cluster-right { right: -20px; }
-  .branch { height: 130px; }
-  .sticker { font-size: 0.95rem; padding: 0.35rem 0.7rem; }
-  .sticker-top-left, .sticker-bottom-left { left: 4%; }
-  .sticker-top-right, .sticker-bottom-right { right: 4%; }
-  .screen2-corner { width: 110px; height: 110px; }
-  .balloon-cluster { width: 85px; height: 170px; opacity: 0.7; }
-  .balloon-left { left: -10px; }
-  .balloon-right { right: -10px; }
-  .celebration-bunting { height: 42px; }
-  .sad-cloud { width: 95px; height: 55px; opacity: 0.7; }
-  .cloud-left { left: 4px; }
-  .cloud-right { right: 4px; }
-  .super-sad-moon { width: 65px; height: 65px; right: 5%; }
-  .heart-frame { width: 280px; height: 255px; }
-  .pleading-gif, .corgi-gif, .corgi-love-gif, .crying-gif, .zookiz-gif { width: 145px; }
-  h1 { font-size: 2.4rem; }
-  .apology-sub { font-size: 1.08rem; margin-bottom: 1.4rem; }
-  .btn-group { flex-direction: column; width: 100%; }
-  .btn { width: 100%; }
+  body {
+    align-items: flex-start;
+    padding: 4.2rem 1.1rem 2rem;
+  }
+  .btn-back {
+    top: 12px;
+    left: 12px;
+    font-size: 0.82rem;
+    padding: 0.42rem 0.85rem;
+  }
+  .foliage-cluster { opacity: 0.35; }
+  .cluster-left { left: -24px; }
+  .cluster-right { right: -24px; }
+  .branch { height: 120px; }
+  .sticker {
+    font-size: 0.78rem;
+    padding: 0.25rem 0.55rem;
+    opacity: 0.65;
+  }
+  .sticker-top-left { top: 48px; left: 3%; }
+  .sticker-top-right { top: 48px; right: 3%; }
+  .sticker-bottom-left { bottom: 10px; left: 3%; }
+  .sticker-bottom-right { bottom: 10px; right: 3%; }
+  .screen2-corner { width: 95px; height: 95px; opacity: 0.6; }
+  .balloon-cluster { width: 75px; height: 150px; opacity: 0.45; }
+  .balloon-left { left: -12px; }
+  .balloon-right { right: -12px; }
+  .celebration-bunting { height: 38px; opacity: 0.8; }
+  .sad-cloud { width: 85px; height: 50px; opacity: 0.55; }
+  .cloud-left { left: 4px; top: 52px; }
+  .cloud-right { right: 4px; top: 52px; }
+  .super-sad-moon { width: 58px; height: 58px; right: 5%; top: 14px; opacity: 0.75; }
+  .heart-frame { width: 220px; height: 198px; margin-bottom: 0.5rem; }
+  .pleading-gif, .corgi-gif, .corgi-love-gif, .crying-gif, .zookiz-gif { width: 124px; }
+  h1 { font-size: 2.05rem; line-height: 1.2; padding: 0 0.1em; }
+  .apology-sub { font-size: 0.98rem; line-height: 1.55; margin-bottom: 1.25rem; }
+  .sub-screen-3 { font-size: 1.02rem; }
+  .slider-box { padding: 0.85rem 1rem; margin-bottom: 1.15rem; }
+  .percent-display { font-size: 2rem; }
+  .forgive-slider { height: 12px; touch-action: none; }
+  .btn-group { flex-direction: column; width: 100%; gap: 0.75rem; }
+  .btn { width: 100%; min-height: 46px; font-size: 0.94rem; }
 }
